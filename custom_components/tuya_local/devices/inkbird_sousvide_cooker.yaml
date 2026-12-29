@@ -3,6 +3,9 @@ products:
   - id: ljrmmds82n6kln4u
     manufacturer: Silvercrest
     model: SSVSS 1200 A1
+  - id: jlapoy5liocmtdvd
+    manufacturer: Inkbird
+    model: ISV-100W
 entities:
   - entity: climate
     dps:
@@ -52,9 +55,12 @@ entities:
       - id: 107
         type: integer
         name: fault
+        optional: true
         hidden: true
         mapping:
           - dps_val: 0
+            value: 0
+          - dps_val: null
             value: 0
           - icon: "mdi:alert"
             icon_priority: 1
@@ -67,6 +73,7 @@ entities:
       - id: 105
         type: integer
         name: value
+        optional: true
         range:
           min: 0
           max: 5999
@@ -79,6 +86,7 @@ entities:
       - id: 106
         type: integer
         name: sensor
+        optional: true
         unit: min
   - entity: binary_sensor
     category: diagnostic
@@ -87,13 +95,17 @@ entities:
       - id: 107
         type: bitfield
         name: sensor
+        optional: true
         mapping:
           - dps_val: 0
+            value: false
+          - dps_val: null
             value: false
           - value: true
       - id: 107
         type: bitfield
         name: fault_code
+        optional: true
   - entity: select
     translation_key: temperature_unit
     category: config
@@ -101,6 +113,7 @@ entities:
       - id: 108
         type: boolean
         name: option
+        optional: true
         mapping:
           - dps_val: true
             value: celsius
